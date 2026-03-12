@@ -5,7 +5,7 @@ import Products from "./views/front/Products";
 import SingleProduct from "./views/front/SingleProduct";
 import Cart from "./views/front/Cart";
 import NotFound from "./views/NotFound";
-import Login from "./views/front/Login";
+import Login from "./views/Login";
 import ProductsPage from "./components/ProductsPage";
 import BackendLayout from "./layout/BackendLayout";
 import Orders from "./views/Orders";
