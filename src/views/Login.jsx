@@ -14,6 +14,7 @@ const {
     register,
     handleSubmit,
     formState: { errors },
+    reset
   } = useForm({
     mode: "onChange",
     defaultValues: {
@@ -27,12 +28,14 @@ const {
     const response = await axios.post(`${API_BASE}/admin/signin`, formData);
     const { token, expired } = response.data;
     setisAuth({token,expired})
-    navigate("/dashboard");
+    navigate("/admin/dashboard");
   } catch (error) {
       Swal.fire({
         icon: "error",
         title: `登入失敗${error}`,
       });
+      reset();
+      navigate("/login");
     }
   };
   useEffect(() => {
@@ -54,7 +57,7 @@ const {
         timer: 2000,
         title: "登入成功"
       });
-      navigate("/admin/products");
+      navigate("/admin/dashboard");
     }
   }, [isAuth, navigate]);
   return(
